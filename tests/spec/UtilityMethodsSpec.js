@@ -38,7 +38,7 @@ describe("Utlity Methods", function () {
 		it("createjs.Ticker.addEventListener(tick) evt.runTime", function (done) {
 			setTimeout(function () {
 				var tick = function (evt) {
-					expect(evt.runTime).toBeInRange(createjs.Ticker.getTime() | 0, 1);
+					expect(evt.delta).toBeInRange(1, createjs.Ticker.getTime() | 0);
 					done();
 
 					createjs.Ticker.removeEventListener("tick", tick);

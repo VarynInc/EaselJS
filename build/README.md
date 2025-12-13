@@ -1,17 +1,21 @@
-## EaselJS uses [Grunt](http://gruntjs.com/) to manage the build process.
+# Build the EaselJS library
+
+EaselJS uses [Grunt](http://gruntjs.com/) to manage the build process.
+
+The library files in this `lib` folder are generated from the files in `../src/` and then combined. Do not edit the library files directly. Instead, update the source code in the `src` folder using the build process described below under **Building**.
 
 ## To use
 
-Note that this requires a familiarity with using the command line. The example commands shown are for use with the OSX Terminal.
+Note that this requires a familiarity with using the command line. The example commands shown are for use with the macOS Terminal.
 
 ### Install dependencies
 
 sass (3.3 or greater is required):
-    
+
     # ruby is required for sass. Check http://sass-lang.com/install for dependencies.
     # Install (or update) sass
     gem install sass;
-    
+
 Node (0.10.x or greater is required):
 
 	# check the version via the command line

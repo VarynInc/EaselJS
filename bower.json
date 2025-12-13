@@ -1,6 +1,6 @@
 {
 	"name": "EaselJS",
-	"version": "1.0.0",
+	"version": "1.0.4",
 	"homepage": "https://github.com/CreateJS/EaselJS",
 	"authors": [
 		"gskinner",
@@ -8,7 +8,7 @@
 		"mikechambers",
 		"wdamien"
 	],
-	"description": "The Easel Javascript library provides a full, hierarchical display list, a core interaction model, and helper classes to make working with the HTML5 Canvas element much easier. Part of the CreateJS suite of libraries.",
+	"description": "The Easel Javascript library provides helper classes to make working with the HTML5 Canvas element much easier.",
 	"main": "lib/easeljs.js",
 	"keywords": [
 		"easeljs",

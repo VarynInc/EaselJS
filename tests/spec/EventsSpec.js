@@ -12,8 +12,9 @@ describe("Events", function () {
 
 	it("dispatchEvent() and addEventListener() should work", function (done) {
 		eventDispatcher.addEventListener("test", function (data) {
+			expect(data.type).toBe("test");
 			expect(data.data).toBe("bar");
-			done(true);
+			done();
 		});
 		eventDispatcher.dispatchEvent({
 										  type: "test",
@@ -24,8 +25,9 @@ describe("Events", function () {
 
 	it("dispatchEvent() and on() should work", function (done) {
 		eventDispatcher.on("test", function (data) {
+			expect(data.type).toBe("test");
 			expect(data.data).toBe("bar");
-			done(true);
+			done();
 		});
 		eventDispatcher.dispatchEvent({
 										  type: "test",
