@@ -35,8 +35,8 @@ this.createjs = this.createjs || {};
 
 (function () {
 	"use strict";
-	
-	
+
+
 // constructor:
 	/**
 	 * Applies a greyscale alpha map image (or canvas) to the target, such that the alpha channel of the result will
@@ -82,7 +82,7 @@ this.createjs = this.createjs || {};
 		 * @type HTMLImageElement|HTMLCanvasElement
 		 **/
 		this.alphaMap = alphaMap;
-		
+
 	// private properties:
 		/**
 		 * @property _map
@@ -90,7 +90,7 @@ this.createjs = this.createjs || {};
 		 * @type HTMLImageElement|HTMLCanvasElement
 		 **/
 		this._map = null;
-		
+
 		/**
 		 * @property _mapCtx
 		 * @protected
@@ -212,12 +212,12 @@ this.createjs = this.createjs || {};
 		var canvas = map;
 		var ctx;
 		if (map instanceof HTMLCanvasElement) {
-			ctx = canvas.getContext("2d");
+			ctx = createjs.get2DContext(canvas);
 		} else {
 			canvas = createjs.createCanvas ? createjs.createCanvas() : document.createElement("canvas");
 			canvas.width = map.width;
 			canvas.height = map.height;
-			ctx = canvas.getContext("2d");
+			ctx = createjs.get2DContext(canvas);
 			ctx.drawImage(map, 0, 0);
 		}
 

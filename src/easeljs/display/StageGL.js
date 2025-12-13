@@ -79,11 +79,11 @@ this.createjs = this.createjs||{};
 	 * 	are not rendered when added to the display list.
 	 * - To display something StageGL cannot render, {{#crossLink "displayObject/cache"}}{{/crossLink}} the object.
 	 *	Caches can be rendered regardless of source.
-	 * - Images are wrapped as a webGL "Texture". Each graphics card has a limit to its concurrent Textures, too many 
+	 * - Images are wrapped as a webGL "Texture". Each graphics card has a limit to its concurrent Textures, too many
 	 * Textures will noticeably slow performance.
-	 * - Each cache counts as an individual Texture. As such {{#crossLink "SpriteSheet"}}{{/crossLink}} and 
+	 * - Each cache counts as an individual Texture. As such {{#crossLink "SpriteSheet"}}{{/crossLink}} and
 	 * {{#crossLink "SpriteSheetBuilder"}}{{/crossLink}} are recommended practices to help keep texture counts low.
-	 * - To use any image node (DOM Image/Canvas Element) between multiple StageGL instances it must be a 
+	 * - To use any image node (DOM Image/Canvas Element) between multiple StageGL instances it must be a
 	 * {{#crossLink "Bitmap/clone"}}{{/crossLink}}, otherwise the GPU texture loading and tracking will get confused.
 	 * - to avoid an up/down scaled render you must call {{#crossLink "StageGL/updateViewport"}}{{/crossLink}} if you
 	 * resize your canvas after making a StageGL instance, this will properly size the WebGL context stored in memory.
@@ -1333,7 +1333,7 @@ this.createjs = this.createjs||{};
 		} else {
 			// Use 2D.
 			if (this.autoClear) { this.clear(); }
-			var ctx = this.canvas.getContext("2d");
+			var ctx = createjs.get2DContext(this.canvas);
 			ctx.save();
 			this.updateContext(ctx);
 			this.draw(ctx, false);
@@ -1494,12 +1494,12 @@ this.createjs = this.createjs||{};
 	};
 
 	/**
-	 * For every image encountered StageGL registers and tracks it automatically. This tracking can cause memory leaks 
+	 * For every image encountered StageGL registers and tracks it automatically. This tracking can cause memory leaks
 	 * if not purged. StageGL, by default, automatically purges them. This does have a cost and may unfortunately find
 	 * false positives. This function is for manual management of this memory instead of the automatic system controlled
 	 * by the {{#crossLink "StageGL/autoPurge:property"}}{{/crossLink}} property.
 	 *
-	 * This function will recursively remove all textures found on the object, its children, cache, etc. It will uncache 
+	 * This function will recursively remove all textures found on the object, its children, cache, etc. It will uncache
 	 * objects and remove any texture it finds REGARDLESS of whether it is currently in use elsewhere. It is up to the
 	 * developer to ensure that a texture in use is not removed.
 	 *
@@ -1920,7 +1920,7 @@ this.createjs = this.createjs||{};
 	};
 
 	/**
-	 * Sets up and returns the WebGL context for the canvas. May return undefined in error scenarios. These can include 
+	 * Sets up and returns the WebGL context for the canvas. May return undefined in error scenarios. These can include
 	 * situations where the canvas element already has a context, 2D or GL.
 	 * @param  {Canvas} canvas The DOM canvas element to attach to
 	 * @param  {Object} options The options to be handed into the WebGL object, see WebGL spec
@@ -2381,7 +2381,7 @@ this.createjs = this.createjs||{};
 	};
 
 	/**
-	 * Remove and clean the texture, expects a texture and is inflexible. Mostly for internal use, recommended to call 
+	 * Remove and clean the texture, expects a texture and is inflexible. Mostly for internal use, recommended to call
 	 * {{#crossLink "StageGL/releaseTexture"}}{{/crossLink}} instead as it will call this with the correct texture object(s).
 	 * Note: Testing shows this may not happen immediately, have to wait frames for WebGL to have actually adjust memory.
 	 * @method _killTextureObject

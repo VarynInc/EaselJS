@@ -644,7 +644,7 @@ this.createjs = this.createjs||{};
 		if (webGL) {
 			webGL.cacheDraw(target, this);
 		} else {
-			var ctx = surface.getContext("2d");
+			var ctx = createjs.get2DContext(surface);
 
 			if (!compositeOperation) {
 				ctx.clearRect(0, 0, this._drawWidth+1, this._drawHeight+1);

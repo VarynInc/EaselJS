@@ -173,8 +173,10 @@ this.createjs = this.createjs||{};
 	 * @private
 	 **/
 	var canvas = (createjs.createCanvas?createjs.createCanvas():document.createElement("canvas"));
-	if (canvas.getContext) { Text._workingContext = canvas.getContext("2d"); canvas.width = canvas.height = 1; }
-
+	if (canvas.getContext) {
+		Text._workingContext = createjs.get2DContext(canvas);
+		canvas.width = canvas.height = 1;
+	}
 
 // constants:
 	/**

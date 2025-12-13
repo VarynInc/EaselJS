@@ -106,12 +106,12 @@ this.createjs = this.createjs||{};
 			this._mapTexture = dudvMap;
 		} else if (dudvMap instanceof HTMLCanvasElement) {
 			this._dudvCanvas = dudvMap;
-			this._dudvCtx = dudvMap.getContext("2d");
+			this._dudvCtx = createjs.get2DContext(dudvMap);
 		} else {
 			var canvas = this._dudvCanvas = createjs.createCanvas ? createjs.createCanvas() : document.createElement("canvas");
 			canvas.width = dudvMap.width;
 			canvas.height = dudvMap.height;
-			(this._dudvCtx = canvas.getContext("2d")).drawImage(dudvMap, 0,0);
+			(this._dudvCtx = createjs.get2DContext(canvas)).drawImage(dudvMap, 0,0);
 		}
 	}
 	var p = createjs.extend(DisplacementFilter, createjs.Filter);

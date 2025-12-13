@@ -166,21 +166,21 @@ this.createjs = this.createjs||{};
 		 * @type {StrokeStyle}
 		 **/
 		this._strokeStyle = null;
-		
+
 		/**
 		 * @property _oldStrokeStyle
 		 * @protected
 		 * @type {StrokeStyle}
 		 **/
 		this._oldStrokeStyle = null;
-		
+
 		/**
 		 * @property _strokeDash
 		 * @protected
 		 * @type {StrokeDash}
 		 **/
 		this._strokeDash = null;
-		
+
 		/**
 		 * @property _oldStrokeDash
 		 * @protected
@@ -371,7 +371,7 @@ this.createjs = this.createjs||{};
 	 **/
 	var canvas = (createjs.createCanvas?createjs.createCanvas():document.createElement("canvas"));
 	if (canvas.getContext) {
-		Graphics._ctx = canvas.getContext("2d");
+		Graphics._ctx = createjs.get2DContext(canvas);
 		canvas.width = canvas.height = 1;
 	}
 
@@ -728,7 +728,7 @@ this.createjs = this.createjs||{};
 		this._strokeIgnoreScale = ignoreScale;
 		return this;
 	};
-	
+
 	/**
 	 * Sets or clears the stroke dash pattern.
 	 *
@@ -974,7 +974,7 @@ this.createjs = this.createjs||{};
 	p.drawPolyStar = function(x, y, radius, sides, pointSize, angle) {
 		return this.append(new G.PolyStar(x, y, radius, sides, pointSize, angle));
 	};
-	
+
 	/**
 	* Draws a polygon from array of point arrays.
 	*
@@ -1388,7 +1388,7 @@ this.createjs = this.createjs||{};
 	 * @protected
 	 **/
 	p.ss = p.setStrokeStyle;
-	
+
 	/**
 	 * Shortcut to setStrokeDash.
 	 * @method sd
@@ -1560,7 +1560,7 @@ this.createjs = this.createjs||{};
 	 * @protected
 	 **/
 	p.dp = p.drawPolyStar;
-	
+
 	 /**
 	 * Shortcut to drawPolygon.
 	 * @method pg
@@ -2142,7 +2142,7 @@ this.createjs = this.createjs||{};
 		ctx.ignoreScale = (this.ignoreScale == null ? false : this.ignoreScale);
 	};
 	p.path = false;
-	
+
 	/**
 	 * Graphics command object. See {{#crossLink "Graphics/setStrokeDash"}}{{/crossLink}} and {{#crossLink "Graphics/append"}}{{/crossLink}} for more information.
 	 * @class StrokeDash
@@ -2414,7 +2414,7 @@ this.createjs = this.createjs||{};
 		}
 		ctx.closePath();
 	};
-	
+
 	/**
      	* Graphics command object. See {{#crossLink "Graphics/drawPolygon"}}{{/crossLink}} and {{#crossLink "Graphics/append"}}{{/crossLink}} for more information.
      	* @class Polygon
@@ -2436,7 +2436,7 @@ this.createjs = this.createjs||{};
      	* @param {CanvasRenderingContext2D} ctx The canvas rendering context
      	*/
 	(G.Polygon = function(points, close) { // Dan Zen 4/2/21
-		this.points = points; 
+		this.points = points;
 		if (close==null) close=true;
 		this.close = close;
 	}).prototype.exec = function(ctx) {
@@ -2444,19 +2444,19 @@ this.createjs = this.createjs||{};
 
 		var p, fp, sp;
 		fp = points[0];
-		ctx.moveTo(fp[0], fp[1]);			
+		ctx.moveTo(fp[0], fp[1]);
 		for (var i=1; i<points.length; i++) {
-			p = points[i];			
+			p = points[i];
 			if (i==1) sp = [p[0], p[1]];
-			ctx.lineTo(p[0], p[1]);								
-		}	
+			ctx.lineTo(p[0], p[1]);
+		}
 		if (close) {
 			ctx.lineTo(fp[0], fp[1]);
 			ctx.lineTo(sp[0], sp[1]); // go around to second point to get correct end bevel/miter
 			ctx.closePath();
 		}
-		
-	};	
+
+	};
 
 	// docced above.
 	Graphics.beginCmd = new G.BeginPath(); // so we don't have to instantiate multiple instances.

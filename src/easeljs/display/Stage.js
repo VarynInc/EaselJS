@@ -359,7 +359,7 @@ this.createjs = this.createjs||{};
 		if (this.tickOnUpdate) { this.tick(props); }
 		if (this.dispatchEvent("drawstart", false, true) === false) { return; }
 		createjs.DisplayObject._snapToPixelEnabled = this.snapToPixelEnabled;
-		var r = this.drawRect, ctx = this.canvas.getContext("2d");
+		var r = this.drawRect, ctx = createjs.get2DContext(this.canvas);
 		ctx.setTransform(1, 0, 0, 1, 0, 0);
 		if (this.autoClear) {
 			if (r) { ctx.clearRect(r.x, r.y, r.width, r.height); }
@@ -458,7 +458,7 @@ this.createjs = this.createjs||{};
 	 **/
 	p.clear = function() {
 		if (!this.canvas) { return; }
-		var ctx = this.canvas.getContext("2d");
+		var ctx = createjs.get2DContext(this.canvas);
 		ctx.setTransform(1, 0, 0, 1, 0, 0);
 		ctx.clearRect(0, 0, this.canvas.width+1, this.canvas.height+1);
 	};

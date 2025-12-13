@@ -42,16 +42,16 @@ this.createjs = this.createjs||{};
 	 * When an HTML video seeks, including when looping, there is an indeterminate period before a new frame is available.
 	 * This can result in the video blinking or flashing when it is drawn to a canvas. The VideoBuffer class resolves
 	 * this issue by drawing each frame to an off-screen canvas and preserving the prior frame during a seek.
-	 * 
+	 *
 	 * 	var myBuffer = new createjs.VideoBuffer(myVideo);
 	 * 	var myBitmap = new createjs.Bitmap(myBuffer);
-	 * 
+	 *
 	 * @class VideoBuffer
 	 * @param {HTMLVideoElement} video The HTML video element to buffer.
 	 * @constructor
 	 **/
 	function VideoBuffer(video) {
-		
+
 	// private properties:
 		/**
 		 * Used by Bitmap to determine when the video buffer is ready to be drawn. Not intended for general use.
@@ -61,7 +61,7 @@ this.createjs = this.createjs||{};
 		 * @default 0
 		 **/
 		this.readyState = video.readyState;
-		
+
 		/**
 		 * @property _video
 		 * @protected
@@ -69,7 +69,7 @@ this.createjs = this.createjs||{};
 		 * @default 0
 		 **/
 		this._video = video;
-		
+
 		/**
 		 * @property _canvas
 		 * @protected
@@ -77,7 +77,7 @@ this.createjs = this.createjs||{};
 		 * @default 0
 		 **/
 		this._canvas = null;
-		
+
 		/**
 		 * @property _lastTime
 		 * @protected
@@ -85,12 +85,12 @@ this.createjs = this.createjs||{};
 		 * @default -1
 		 **/
 		this._lastTime = -1;
-		
+
 		if (this.readyState < 2) { video.addEventListener("canplaythrough", this._videoReady.bind(this)); } //once:true isn't supported everywhere, but its a non-critical optimization here.
 	}
 	var p = VideoBuffer.prototype;
-	
-	
+
+
 // public methods:
 	/**
 	 * Gets an HTML canvas element showing the current video frame, or the previous frame if in a seek / loop.
@@ -106,14 +106,14 @@ this.createjs = this.createjs||{};
 			canvas.height = video.videoHeight;
 		}
 		if (video.readyState >= 2 && video.currentTime !== this._lastTime) {
-			var ctx = canvas.getContext("2d");
+			var ctx = createjs.get2DContext(canvas);
 			ctx.clearRect(0,0,canvas.width,canvas.height);
 			ctx.drawImage(video,0,0,canvas.width,canvas.height);
 			this._lastTime = video.currentTime;
 		}
 		return canvas;
 	};
-	
+
 // private methods:
 	/**
 	 * @method _videoReady

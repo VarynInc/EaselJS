@@ -35,8 +35,8 @@ this.createjs = this.createjs||{};
 
 (function() {
 	"use strict";
-	
-	
+
+
 // constructor:
 	/**
 	 * The SpriteSheetUtils class is a collection of static methods for working with {{#crossLink "SpriteSheet"}}{{/crossLink}}s.
@@ -67,7 +67,7 @@ this.createjs = this.createjs||{};
 	var canvas = (createjs.createCanvas?createjs.createCanvas():document.createElement("canvas"));
 	if (canvas.getContext) {
 		SpriteSheetUtils._workingCanvas = canvas;
-		SpriteSheetUtils._workingContext = canvas.getContext("2d");
+		SpriteSheetUtils._workingContext = createjs.get2DContext(canvas);
 		canvas.width = canvas.height = 1;
 	}
 
@@ -122,7 +122,7 @@ this.createjs = this.createjs||{};
 	// SpriteSheetUtils.mergeAlpha is @deprecated. Remove for 1.1+
 	SpriteSheetUtils.mergeAlpha = createjs.deprecate(null, "SpriteSheetUtils.mergeAlpha");
 
-	
+
 // private static methods:
 	SpriteSheetUtils._flip = function(spriteSheet, count, h, v) {
 		var imgs = spriteSheet._images;

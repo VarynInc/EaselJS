@@ -184,4 +184,17 @@ describe("Utlity Methods", function () {
 			this.builder.buildAsync();
 		});
 	});
+
+	describe("global properties", function () {
+		it("get2DContext properties exist", function () {
+			expect(createjs.canvas2DOptions).not.toBe(null);
+		});
+		it("get2DContext should return drawing context", function () {
+			expect(createjs.get2DContext(null)).not.toBe(null);
+		});
+		it("get2DContext should use drawing context", function () {
+			let canvas = document.createElement("canvas");
+			expect(createjs.get2DContext(canvas)).not.toBe(null);
+		});
+	});
 });
