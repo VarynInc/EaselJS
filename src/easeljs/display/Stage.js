@@ -672,27 +672,45 @@ this.createjs = this.createjs||{};
 	 * @param {Number} pageY
 	 **/
 	p._updatePointerPosition = function(id, e, pageX, pageY) {
-		var rect = this._getElementRect(this.canvas);
+		const rect = this._getElementRect(this.canvas);
 		pageX -= rect.left;
 		pageY -= rect.top;
 
-		var w = this.canvas.width;
-		var h = this.canvas.height;
+		const w = this.canvas.width;
+		const h = this.canvas.height;
 		pageX /= (rect.right-rect.left)/w;
 		pageY /= (rect.bottom-rect.top)/h;
-		var o = this._getPointerData(id);
-		if (o.inBounds = (pageX >= 0 && pageY >= 0 && pageX <= w-1 && pageY <= h-1)) {
-			o.x = pageX;
-			o.y = pageY;
-		} else if (this.mouseMoveOutside) {
-			o.x = pageX < 0 ? 0 : (pageX > w-1 ? w-1 : pageX);
-			o.y = pageY < 0 ? 0 : (pageY > h-1 ? h-1 : pageY);
+		const o = this._getPointerData(id);
+
+		if (createjs.stageTransformable) {
+            this._mtx = this.getConcatenatedMatrix(this._mtx).invert();
+            if (o.inBounds = (pageX >= 0 && pageY >= 0 && pageX <= w-1 && pageY <= h-1)) {
+                const pt = this._mtx.transformPoint(pageX, pageY);
+                o.x = pt.x;
+                o.y = pt.y;
+            } else if (this.mouseMoveOutside) {
+                const pt = this._mtx.transformPoint(
+					pageX < 0 ? 0 : (pageX > w-1 ? w-1 : pageX),
+					pageY < 0 ? 0 : (pageY > h-1 ? h-1 : pageY)
+				);
+                o.x = pt.x;
+                o.y = pt.y;
+            } // else no change to o.x and o.y otherwise feeds back - sigh.
+            const raw = this._mtx.transformPoint(pageX, pageY);
+            o.rawX = raw.x;
+            o.rawY = raw.y;
+        } else {
+			if (o.inBounds = (pageX >= 0 && pageY >= 0 && pageX <= w-1 && pageY <= h-1)) {
+    			o.x = pageX;
+    			o.y = pageY;
+    		} else if (this.mouseMoveOutside) {
+    			o.x = pageX < 0 ? 0 : (pageX > w-1 ? w-1 : pageX);
+    			o.y = pageY < 0 ? 0 : (pageY > h-1 ? h-1 : pageY);
+    		}
+    		o.rawX = pageX;
+    		o.rawY = pageY;
 		}
-
 		o.posEvtObj = e;
-		o.rawX = pageX;
-		o.rawY = pageY;
-
 		if (id === this._primaryPointerID || id === -1) {
 			this.mouseX = o.x;
 			this.mouseY = o.y;

@@ -927,7 +927,11 @@ this.createjs = this.createjs||{};
 	 * on the stage.
 	 **/
 	p.localToGlobal = function(x, y, pt) {
-		return this.getConcatenatedMatrix(this._props.matrix).transformPoint(x,y, pt||new createjs.Point());
+		let p = this.getConcatenatedMatrix(this._props.matrix).transformPoint(x,y, pt || new createjs.Point());
+		if (this.stage && createjs.stageTransformable) {
+			p = this.stage.getConcatenatedMatrix(this._mtx).invert().transformPoint(p.x, p.y);
+		}
+		return p;
 	};
 
 	/**
@@ -952,6 +956,11 @@ this.createjs = this.createjs||{};
 	 * display object's coordinate space.
 	 **/
 	p.globalToLocal = function(x, y, pt) {
+		if (this.stage && createjs.stageTransformable) {
+            const p = this.stage.getConcatenatedMatrix(this._mtx).transformPoint(x, y);
+            x = p.x;
+            y = p.y;
+        }
 		return this.getConcatenatedMatrix(this._props.matrix).invert().transformPoint(x,y, pt||new createjs.Point());
 	};
 
