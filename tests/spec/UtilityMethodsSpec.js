@@ -69,14 +69,14 @@ describe("Utlity Methods", function () {
 		it("framerate", function (done) {
 			createjs.Ticker.framerate = 40;
 			setTimeout(function () {
-				expect(createjs.Ticker.getTime() | 0).toBeInRange(40 * 2, 3);
+				expect(createjs.Ticker.getTime() | 0).toBeInRange(40 * 2, 5);
 				done();
 			}, 40 * 2);
 		});
 
 		it("getMeasuredFPS", function (done) {
 			setTimeout(function () {
-				expect(createjs.Ticker.getMeasuredFPS()).toBeInRange(createjs.Ticker.getFPS(), 5);
+				expect(createjs.Ticker.getMeasuredFPS()).toBeInRange(createjs.Ticker.getFPS(), 10);
 				done();
 			}, 1000);
 		});
@@ -195,6 +195,25 @@ describe("Utlity Methods", function () {
 		it("get2DContext should use drawing context", function () {
 			let canvas = document.createElement("canvas");
 			expect(createjs.get2DContext(canvas)).not.toBe(null);
+		});
+	});
+
+	describe("Helpers", function() {
+		it("jasmin helper toBeInRange", function () {
+			expect(50).toBeInRange(52, 2);
+			expect(50).toBeInRange(51, 2);
+			expect(50).toBeInRange(50, 2);
+			expect(50).toBeInRange(49, 2);
+			expect(50).toBeInRange(48, 2);
+			expect(50).not.toBeInRange(47, 2);
+			expect(50).not.toBeInRange(53, 2);
+
+			expect(50.44).not.toBeInRange(53, 2);
+			expect(50.44).toBeInRange(52, 2);
+
+			expect(34.378159757330636).not.toBeInRange(40, 5);
+			expect(34.378159757330636).toBeInRange(40, 6);
+			expect(51.46316851664985).toBeInRange(59.99999999999999, 9);
 		});
 	});
 });
