@@ -85,7 +85,7 @@ this.createjs = this.createjs||{};
 	 *    <LI> `startPosition`</LI>
 	 *    <LI> `frameBounds`</LI>
 	 * </UL>
-	 * 
+	 *
 	 * This object will also be passed into the Timeline instance associated with this MovieClip. See the documentation
 	 * for Timeline for a list of supported props (ex. `paused`, `labels`, `loop`, `reversed`, etc.)
 	 * @extends Container
@@ -94,9 +94,9 @@ this.createjs = this.createjs||{};
 	function MovieClip(props) {
 		this.Container_constructor();
 		!MovieClip.inited&&MovieClip.init(); // static init
-		
+
 		var mode, startPosition, loop, labels;
-		
+
 		// handle old params (mode, startPosition, loop, labels):
 		// TODO: deprecated param handling:
 		if (props instanceof String || arguments.length > 1) {
@@ -113,8 +113,8 @@ this.createjs = this.createjs||{};
 			labels = props.labels;
 		}
 		if (!props) { props = {labels:labels}; }
-		
-		
+
+
 	// public properties:
 		/**
 		 * Controls how this MovieClip advances its time. Must be one of 0 (INDEPENDENT), 1 (SINGLE_FRAME), or 2 (SYNCHED).
@@ -124,7 +124,7 @@ this.createjs = this.createjs||{};
 		 * @default null
 		 **/
 		this.mode = mode||MovieClip.INDEPENDENT;
-	
+
 		/**
 		 * Specifies what the first frame to play in this movieclip, or the only frame to display if mode is SINGLE_FRAME.
 		 * @property startPosition
@@ -132,7 +132,7 @@ this.createjs = this.createjs||{};
 		 * @default 0
 		 */
 		this.startPosition = startPosition||0;
-	
+
 		/**
 		 * Specifies how many times this MovieClip should loop. A value of -1 indicates it should loop indefinitely. A value of
 		 * 1 would cause it to loop once (ie. play a total of twice).
@@ -141,7 +141,7 @@ this.createjs = this.createjs||{};
 		 * @default -1
 		 */
 		this.loop = loop === true ? -1 : (loop || 0);
-	
+
 		/**
 		 * The current frame of the movieclip.
 		 * @property currentFrame
@@ -150,7 +150,7 @@ this.createjs = this.createjs||{};
 		 * @readonly
 		 */
 		this.currentFrame = 0;
-	
+
 		/**
 		 * If true, the MovieClip's position will not advance when ticked.
 		 * @property paused
@@ -158,7 +158,7 @@ this.createjs = this.createjs||{};
 		 * @default false
 		 */
 		this.paused = props.paused||false;
-	
+
 		/**
 		 * If true, actions in this MovieClip's tweens will be run when the playhead advances.
 		 * @property actionsEnabled
@@ -166,7 +166,7 @@ this.createjs = this.createjs||{};
 		 * @default true
 		 */
 		this.actionsEnabled = true;
-	
+
 		/**
 		 * If true, the MovieClip will automatically be reset to its first frame whenever the timeline adds
 		 * it back onto the display list. This only applies to MovieClip instances with `mode` of "INDEPENDENT".
@@ -179,7 +179,7 @@ this.createjs = this.createjs||{};
 		 * @default true
 		 */
 		this.autoReset = true;
-		
+
 		/**
 		 * An array of bounds for each frame in the MovieClip. This is mainly intended for tool output.
 		 * @property frameBounds
@@ -187,7 +187,7 @@ this.createjs = this.createjs||{};
 		 * @default null
 		 */
 		this.frameBounds = this.frameBounds||props.frameBounds; // frameBounds are set on the prototype in Animate.
-		
+
 		/**
 		 * By default MovieClip instances advance one frame per tick. Specifying a framerate for the MovieClip
 		 * will cause it to advance based on elapsed time between ticks as appropriate to maintain the target
@@ -204,10 +204,10 @@ this.createjs = this.createjs||{};
 		 * @default null
 		 **/
 		this.framerate = null;
-		
+
 		// set up the needed props for Timeline:
 		props.useTicks = props.paused = true;
-		
+
 		/**
 		 * The TweenJS Timeline that is associated with this MovieClip. This is created automatically when the MovieClip
 		 * instance is initialized. Animations are created by adding <a href="http://tweenjs.com">TweenJS</a> Tween
@@ -233,8 +233,8 @@ this.createjs = this.createjs||{};
 		 * @default null
 		 */
 		this.timeline = new createjs.Timeline(props);
-		
-		
+
+
 	// private properties:
 		/**
 		 * @property _synchOffset
@@ -243,7 +243,7 @@ this.createjs = this.createjs||{};
 		 * @private
 		 */
 		this._synchOffset = 0;
-	
+
 		/**
 		 * @property _rawPosition
 		 * @type Number
@@ -251,15 +251,15 @@ this.createjs = this.createjs||{};
 		 * @private
 		 */
 		this._rawPosition = -1; // TODO: evaluate using a ._reset Boolean prop instead of -1.
-		
+
 		/**
 		 * @property _bound_resolveState
 		 * @type Function
 		 * @private
 		 */
 		this._bound_resolveState = this._resolveState.bind(this);
-	
-	
+
+
 		/**
 		 * The time remaining from the previous tick, only applicable when .framerate is set.
 		 * @property _t
@@ -267,7 +267,7 @@ this.createjs = this.createjs||{};
 		 * @private
 		 */
 		this._t = 0;
-	
+
 		/**
 		 * List of display objects that are actively being managed by the MovieClip.
 		 * @property _managed
@@ -311,12 +311,12 @@ this.createjs = this.createjs||{};
 	 * @readonly
 	 **/
 	MovieClip.SYNCHED = "synched";
-	
-	
+
+
 // static properties:
 	MovieClip.inited = false;
-	
-	
+
+
 // static methods:
 	MovieClip.init = function() {
 		if (MovieClip.inited) { return; }
@@ -324,8 +324,8 @@ this.createjs = this.createjs||{};
 		MovieClipPlugin.install();
 		MovieClip.inited = true;
 	};
-	
-	
+
+
 // getter / setters:
 	/**
 	 * Use the {{#crossLink "MovieClip/labels:property"}}{{/crossLink}} property instead.
@@ -387,21 +387,21 @@ this.createjs = this.createjs||{};
 	 * @type {Array}
 	 * @readonly
 	 **/
-	
+
 	/**
 	 * Returns the name of the label on or immediately before the current frame.
 	 * @property currentLabel
 	 * @type {String}
 	 * @readonly
 	 **/
-	
+
 	/**
 	 * Returns the duration of this MovieClip in seconds or ticks.
 	 * @property totalFrames
 	 * @type {Number}
 	 * @readonly
 	 **/
-	
+
 	/**
 	 * Returns the duration of this MovieClip in seconds or ticks.
 	 * @property duration
@@ -466,7 +466,7 @@ this.createjs = this.createjs||{};
 	p.play = function() {
 		this.paused = false;
 	};
-	
+
 	/**
 	 * Sets paused to true.
 	 * @method stop
@@ -474,7 +474,7 @@ this.createjs = this.createjs||{};
 	p.stop = function() {
 		this.paused = true;
 	};
-	
+
 	/**
 	 * Advances this movie clip to the specified position or label and sets paused to false.
 	 * @method gotoAndPlay
@@ -484,7 +484,7 @@ this.createjs = this.createjs||{};
 		this.paused = false;
 		this._goto(positionOrLabel);
 	};
-	
+
 	/**
 	 * Advances this movie clip to the specified position or label and sets paused to true.
 	 * @method gotoAndStop
@@ -494,7 +494,7 @@ this.createjs = this.createjs||{};
 		this.paused = true;
 		this._goto(positionOrLabel);
 	};
-	
+
 	/**
 	 * Advances the playhead. This occurs automatically each tick by default.
 	 * @param [time] {Number} The amount of time in ms to advance by. Only applicable if framerate is set.
@@ -503,23 +503,23 @@ this.createjs = this.createjs||{};
 	p.advance = function(time) {
 		var independent = MovieClip.INDEPENDENT;
 		if (this.mode !== independent) { return; } // update happens in draw for synched clips
-		
+
 		// if this MC doesn't have a framerate, hunt ancestors for one:
 		var o=this, fps = o.framerate;
 		while ((o = o.parent) && fps === null) { if (o.mode === independent) { fps = o._framerate; } }
 		this._framerate = fps;
-		
+
 		// adjusted by Dan Zen 3/27/21 for https://github.com/CreateJS/EaselJS/issues/1048
 		if (this.totalFrames <= 1) { return; }
-		
+
 		// calculate how many frames to advance:
 		var t = (fps !== null && fps !== -1 && time !== null) ? time/(1000/fps) + this._t : 1;
 		var frames = t|0;
 		this._t = t-frames; // leftover time, save to add to next advance.
-		
+
 		while (!this.paused && frames--) { this._updateTimeline(this._rawPosition+1, false); }
 	};
-	
+
 	/**
 	 * MovieClip instances cannot be cloned.
 	 * @method clone
@@ -528,7 +528,7 @@ this.createjs = this.createjs||{};
 		// TODO: add support for this? Need to clone the Timeline & retarget tweens - pretty complex.
 		throw("MovieClip cannot be cloned.");
 	};
-	
+
 	/**
 	 * Returns a string representation of this object.
 	 * @method toString
@@ -551,10 +551,12 @@ this.createjs = this.createjs||{};
 	 * @protected
 	 **/
 	p._tick = function(evtObj) {
-		this.advance(evtObj&&evtObj.delta);
+		if (!this.paused) {
+			this.advance(evtObj&&evtObj.delta);
+		}
 		this.Container__tick(evtObj);
 	};
-	
+
 	/**
 	 * @method _goto
 	 * @param {String|Number} positionOrLabel The animation name or frame number to go to.
@@ -566,7 +568,7 @@ this.createjs = this.createjs||{};
 		this._t = 0;
 		this._updateTimeline(pos, true);
 	};
-	
+
 	/**
 	 * @method _reset
 	 * @private
@@ -576,7 +578,7 @@ this.createjs = this.createjs||{};
 		this._t = this.currentFrame = 0;
 		this.paused = false;
 	};
-	
+
 	/**
 	 * @method _updateTimeline
 	 * @param {Boolean} jump Indicates whether this update is due to jumping (via gotoAndXX) to a new position.
@@ -588,12 +590,12 @@ this.createjs = this.createjs||{};
 		if (rawPosition < 0) { rawPosition = 0; }
 		if (this._rawPosition === rawPosition && !synced) { return; }
 		this._rawPosition = rawPosition;
-		
+
 		// update timeline position, ignoring actions if this is a graphic.
 		tl.loop = this.loop; // TODO: should we maintain this on MovieClip, or just have it on timeline?
 		tl.setPosition(rawPosition, synced || !this.actionsEnabled, jump, this._bound_resolveState);
 	};
-	
+
 	/**
 	 * Renders position 0 without running actions or updating _rawPosition.
 	 * Primarily used by Animate CC to build out the first frame in the constructor of MC symbols.
@@ -606,7 +608,7 @@ this.createjs = this.createjs||{};
 		tl.setPosition(0, true, true, this._bound_resolveState);
 		tl.rawPosition = pos;
 	};
-	
+
 	/**
 	 * Runs via a callback after timeline property updates and before actions.
 	 * @method _resolveState
@@ -615,7 +617,7 @@ this.createjs = this.createjs||{};
 	p._resolveState = function() {
 		var tl = this.timeline;
 		this.currentFrame = tl.position;
-		
+
 		for (var n in this._managed) { this._managed[n] = 1; }
 
 		var tweens = tl.tweens;
@@ -679,7 +681,7 @@ this.createjs = this.createjs||{};
 		}
 		this._managed[child.id] = 2;
 	};
-	
+
 	/**
 	 * @method _getBounds
 	 * @param {Matrix2D} matrix
@@ -712,7 +714,7 @@ this.createjs = this.createjs||{};
 	function MovieClipPlugin() {
 		throw("MovieClipPlugin cannot be instantiated.")
 	}
-	
+
 	/**
 	 * @property priority
 	 * @type {Number}
@@ -720,7 +722,7 @@ this.createjs = this.createjs||{};
 	 * @readonly
 	 **/
 	MovieClipPlugin.priority = 100; // very high priority, should run first
-	
+
 	/**
 	 * @property ID
 	 * @type {String}
@@ -736,7 +738,7 @@ this.createjs = this.createjs||{};
 	MovieClipPlugin.install = function() {
 		createjs.Tween._installPlugin(MovieClipPlugin);
 	};
-	
+
 	/**
 	 * @method init
 	 * @param {Tween} tween
@@ -747,7 +749,7 @@ this.createjs = this.createjs||{};
 	MovieClipPlugin.init = function(tween, prop, value) {
 		if (prop === "startPosition" && tween.target instanceof MovieClip) { tween._addPlugin(MovieClipPlugin); }
 	};
-	
+
 	/**
 	 * @method step
 	 * @param {Tween} tween
