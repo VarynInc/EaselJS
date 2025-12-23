@@ -69,3 +69,20 @@ createjs.get2DContext = function (canvas) {
     }
     return null;
 };
+
+/**
+ * Return the ratio between system pixel and logical pixel depth to account for high-resolution
+ * screens (e.g. retina).
+ * @method getDevicePixelRatio
+ * @protected
+ * @return {Number} The pixcel ratio.
+ */
+createjs.getDevicePixelRatio = function() {
+    // To account for zoom, change to use deviceXDPI instead of systemXDPI
+    if (window.screen.systemXDPI != null && window.screen.logicalXDPI != null && window.screen.systemXDPI > window.screen.logicalXDPI) {
+        return window.screen.systemXDPI / window.screen.logicalXDPI;
+    } else if (window.devicePixelRatio != null) {
+        return window.devicePixelRatio;
+    }
+    return 1;
+};

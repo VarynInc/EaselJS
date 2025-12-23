@@ -196,6 +196,10 @@ describe("Utlity Methods", function () {
 			let canvas = document.createElement("canvas");
 			expect(createjs.get2DContext(canvas)).not.toBe(null);
 		});
+
+		it("getDevicePixelRatio should return a Number greater than 0", function () {
+			expect(createjs.getDevicePixelRatio()).toBeGreaterThan(0);
+		});
 	});
 
 	describe("Helpers", function() {

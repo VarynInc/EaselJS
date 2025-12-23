@@ -121,7 +121,7 @@ this.createjs = this.createjs||{};
 		 * @type Number
 		 * @protected
 		 */
-		this._devicePixelRatio = this._getDevicePixelRatio();
+		this._devicePixelRatio = createjs.getDevicePixelRatio();
 	}
 	var p = createjs.extend(DOMElement, createjs.DisplayObject);
 
@@ -293,22 +293,6 @@ this.createjs = this.createjs||{};
 			style.opacity = ""+(props.alpha*n|0)/n;
 			oldProps.alpha = props.alpha;
 		}
-	};
-
-    /**
-     * @method _getDevicePixelRatio
-     * @protected
-     */
-	p._getDevicePixelRatio = function() {
-		let ratio = 1;
-		// To account for zoom, change to use deviceXDPI instead of systemXDPI
-		if (window.screen.systemXDPI != null && window.screen.logicalXDPI != null && window.screen.systemXDPI > window.screen.logicalXDPI) {
-			// Only allow for values > 1
-			ratio = window.screen.systemXDPI / window.screen.logicalXDPI;
-		} else if (window.devicePixelRatio != null) {
-			ratio = window.devicePixelRatio;
-		}
-		return ratio;
 	};
 
 	createjs.DOMElement = createjs.promote(DOMElement, "DisplayObject");
