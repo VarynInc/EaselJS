@@ -16,7 +16,7 @@
 		"grunt-contrib-uglify": "~5.2.2",
 		"grunt-contrib-watch": "~1.1.0",
 		"grunt-contrib-yuidoc": "^0.7.0",
-		"lodash": "~4.17.21"
+		"lodash": "~4.17.23"
 	},
 	"engine": "node >= 0.10.22"
 }

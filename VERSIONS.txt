@@ -1,19 +1,20 @@
-VERSION NEXT (unreleased)
+Version 1.0.4 (January 31, 2026)
 ****************************************************************************************************
-CRITICAL (may break existing content):
-- filters now always stretch loaded images in both GL and Context2D
-
-NEW 
-- Chromatic Abberation Filter (shift independent color channels
-- Displacement Map Filter (reposition portions of the rendered image)
-- StageGL composite operations, available through `StageGL.directDraw = false`
-
-*****
-OTHER:
-- Fixed touch support in Edge 16
-- Fixed issue with StageGL pre-multiplied alpha
-- Fixed toDataURL support in StageGL
-
+- Commits since aeb87ae 2017-09-18 | 1.0.2 (tag: v1.0.2)
+- Accumulate fixes from #732, #979, #829, #778, #571, #555, #1078
+- Touch screen fixes from fec3159 #1086
+- Update build script
+- Updates applied since 1.0.0 release:
+  - CRITICAL (may break existing content):
+    - filters now always stretch loaded images in both GL and Context2D
+  - NEW:
+    - Chromatic Abberation Filter (shift independent color channels)
+    - Displacement Map Filter (reposition portions of the rendered image)
+    - StageGL composite operations, available through `StageGL.directDraw = false`
+  - OTHER:
+	- Fixed touch support in Edge 16
+	- Fixed issue with StageGL pre-multiplied alpha
+	- Fixed toDataURL support in StageGL
 
 Version 1.0.0 (September 14, 2017)
 ****************************************************************************************************
