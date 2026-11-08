@@ -976,9 +976,9 @@ this.createjs = this.createjs||{};
 	};
 	
 	/**
-	* Draws a polygon from array of point arrays.
+	* Draws a polygon from an array of point arrays.
 	*
-	*      myGraphics.beginFill("#FF0").drawPolygon([100, 100], [150, 50], [200,100], [200,200], [100,200]);
+	*      myGraphics.beginFill("#FF0").drawPolygon([[100, 100], [150, 50], [200,100], [200,200], [100,200]], true);
 	*      // makes a house shape
 	*
 	* A tiny API method "pg" also exists.

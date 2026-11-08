@@ -4,7 +4,7 @@ CRITICAL (may break existing content):
 - filters now always stretch loaded images in both GL and Context2D
 
 NEW 
-- Chromatic Abberation Filter (shift independent color channels
+- Chromatic Aberration Filter (shift independent color channels
 - Displacement Map Filter (reposition portions of the rendered image)
 - StageGL composite operations, available through `StageGL.directDraw = false`
 
@@ -14,6 +14,10 @@ OTHER:
 - Fixed issue with StageGL pre-multiplied alpha
 - Fixed toDataURL support in StageGL
 
+
+Version 1.0.4 (November 8, 2026)
+****************************************************************************************************
+- Brings code base up to https://github.com/CreateJS/EaselJS fec3159a61d28cc4209e0e6ecd16ffcbdd22f9ff 
 
 Version 1.0.0 (September 14, 2017)
 ****************************************************************************************************
